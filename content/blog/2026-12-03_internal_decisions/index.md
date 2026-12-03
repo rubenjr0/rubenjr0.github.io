@@ -1,6 +1,6 @@
 +++
 title = "Internal Decisions"
-description = "Nothing to see here... yet."
+description = "Just ask"
 +++
 
 # Internal Decisions
@@ -78,13 +78,13 @@ At `[answer]`, the client reads the probabilities of `A`, `B`, `C` in one pass, 
 
 The model can fire a decision anywhere: mid-thinking to pick a path, during the reply, or at the end to lock in a final answer. It can use any of the three types: `[noul]`, `[choice]`, or `[score]`.
 
-![How internal decisions work](../artifacts/figures/03_how_it_works.png)
+![How internal decisions work](how_it_works.png)
 
 *Diagram courtesy of Gemini 4 Neon. I suck at creating these.*
 
 Here is a real example on MiniCPM5-2B, with an ARC-Challenge question it never saw in training: what must be the same for two atoms to both be copper?
 
-![Real trace comparison on MiniCPM5-2B](../artifacts/pipeline_runs/openbmb--MiniCPM5-2B/eval/figures/02_real_trace_comparison.png)
+![Real trace comparison on MiniCPM5-2B](minicpm5_trace_comparison.png)
 
 From 1,136 tokens in 23.3s down to 96 tokens in 2.1s. Instead of "arguing with itself" about atoms and electrons, it just "consults itself" and picks the right answer right away!
 
@@ -126,11 +126,11 @@ I started with [`LiquidAI/LFM3-1.7B`](https://huggingface.co/LiquidAI/LFM3-1.7B)
 
 Across 300 held-out questions (ARC-Challenge, MMLU-Pro, GSM8K), internal decisions cut tokens by 39% to 56% and wall time by 34% to 43%, with flat accuracy and 0 broken blocks across 881 decisions.
 
-![LFM3-1.7B benchmark summary](../artifacts/figures/01_benchmark_summary.png)
+![LFM3-1.7B benchmark summary](lfm3_benchmark_summary.png)
 
 Here is an unseen rating prompt where it fires `[score]` instead of second-guessing every option:
 
-![LFM3-1.7B real trace comparison](../artifacts/figures/02_real_trace_comparison.png)
+![LFM3-1.7B real trace comparison](lfm3_trace_comparison.png)
 
 ### MiniCPM5-2B
 
@@ -138,11 +138,11 @@ Next, I ran the same pipeline on [`openbmb/MiniCPM5-2B`](https://huggingface.co/
 
 Accuracy stays flat (84.1% vs 84.3% control), while tokens drop 23% and wall time drops 22%.
 
-![MiniCPM5-2B benchmark summary](../artifacts/pipeline_runs/openbmb--MiniCPM5-2B/eval/figures/01_benchmark_summary.png)
+![MiniCPM5-2B benchmark summary](minicpm5_benchmark_summary.png)
 
 It fires 941 decisions mid-trace and 876 at the end. Most of the token savings come from long traces (it cuts 1k+ token traces by 28% to 31% and leaves short answers intact):
 
-![MiniCPM5-2B token savings by trace length](../artifacts/pipeline_runs/openbmb--MiniCPM5-2B/eval/figures/03_length_savings.png)
+![MiniCPM5-2B token savings by trace length](minicpm5_length_savings.png)
 
 On a small set of 20 rating prompts it has never seen, it uses `[score]` on 11.
 
@@ -152,21 +152,21 @@ Finally, I wanted to see how this scales to a bigger model, and whether training
 
 On the same 2,791 held-out questions, reply tokens drop 25% and wall time drops 7%, with 0 broken blocks across 2,546 decisions. Accuracy stays flat on ARC-Challenge (89.6% vs 90.1%) and MMLU-Pro (42.7% vs 42.3%), but drops on GSM8K (77.5% vs 80.7%; pooled 78.8% vs 80.5% control).
 
-![Granite 4.2 8B benchmark summary](../artifacts/pipeline_runs/ibm-granite--granite-4.2-8b/eval/figures/01_benchmark_summary.png)
+![Granite 4.2 8B benchmark summary](granite_benchmark_summary.png)
 
 Same pattern on trace length: long traces (1k+ tokens) drop 33% to 39%.
 
-![Granite 4.2 8B token savings by trace length](../artifacts/pipeline_runs/ibm-granite--granite-4.2-8b/eval/figures/03_length_savings.png)
+![Granite 4.2 8B token savings by trace length](granite_length_savings.png)
 
 It fires 1,470 decisions mid-trace and 1,076 at the end. On the same 20 rating prompts, it uses `[score]` on 18. Here is one of them (1,282 tokens in 49.2s down to 37 tokens in 1.8s):
 
-![Granite 4.2 8B real trace comparison](../artifacts/pipeline_runs/ibm-granite--granite-4.2-8b/eval/figures/02_real_trace_comparison.png)
+![Granite 4.2 8B real trace comparison](granite_trace_comparison.png)
 
 ### Bonus: a better standalone decision model
 
 Training also makes the model much better *as a plain decision model* (no thinking: one question in, one answer out). On a 2,000-request sample of the [Decision Index 0.3](https://huggingface.co/spaces/multimodalart/jev-decision-index) (36 benchmarks), LFM3-1.7B gets a 2.5x higher unweighted decision skill than the zero-shot base (7.0 to 17.6) and runs 1.3x faster. I only ran this test on LFM3-1.7B.
 
-![LFM3-1.7B Decision Index 0.3 results](../artifacts/figures/04_decision_index.png)
+![LFM3-1.7B Decision Index 0.3 results](lfm3_decision_index.png)
 
 ### Caveats
 
