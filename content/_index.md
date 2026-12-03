@@ -4,7 +4,7 @@ sort_by = "weight"
 [extra]
 section_path = "blog/_index.md"
 projects_path = "projects/_index.md"
-show_projects_first = true
+show_projects_first = false
 header = {title = "Hello there." }
 +++
 
