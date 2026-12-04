@@ -1,20 +1,55 @@
+/* Prevent breakout elements from ever triggering page-level horizontal scroll */
+html {
+    overflow-x: clip;
+}
+
 /* Subtle border for code blocks so light syntax themes sit cleanly on light pages */
 pre.giallo {
     border: 1px solid var(--divider-color);
 }
 
-/* 1. Wider blog post images on desktop (break out of narrow prose column) */
+/* 1. Blog post images: base styling for all non-inline images */
 article .body img:not(.inline) {
     display: block;
-    width: auto;
-    max-width: min(1080px, 92vw);
+    max-width: 100%;
     height: auto;
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
     border-radius: 6px;
     cursor: zoom-in;
     transition: filter 0.2s ease;
+}
+
+/* Break out standalone images beyond the narrow prose column on desktop */
+article .body > img:not(.inline),
+article .body > p > img:not(.inline),
+article .body > figure > img:not(.inline) {
+    width: auto;
+    max-width: min(1080px, 92vw);
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Image comparison tables (e.g. side-by-side results): break out as a unit, never overflow */
+article .body table:has(img) {
+    width: min(1080px, 92vw);
+    max-width: min(1080px, 92vw);
+    table-layout: fixed;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+article .body table:has(img) img:not(.inline) {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Data tables: stay within the column and scroll internally if too wide */
+article .body table:not(:has(img)) {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 /* Keep images inside links clickable as links, not zoomable */
@@ -23,7 +58,17 @@ article .body a img:not(.inline) {
 }
 
 @media (max-width: 720px) {
-    article .body img:not(.inline) {
+    article .body > img:not(.inline),
+    article .body > p > img:not(.inline),
+    article .body > figure > img:not(.inline) {
+        width: auto;
+        max-width: 100%;
+        left: auto;
+        transform: none;
+    }
+
+    article .body table:has(img) {
+        width: 100%;
         max-width: 100%;
         left: auto;
         transform: none;
