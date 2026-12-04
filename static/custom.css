@@ -1,0 +1,95 @@
+/* Subtle border for code blocks so light syntax themes sit cleanly on light pages */
+pre.giallo {
+    border: 1px solid var(--divider-color);
+}
+
+/* 1. Wider blog post images on desktop (break out of narrow prose column) */
+article .body img:not(.inline) {
+    display: block;
+    width: auto;
+    max-width: min(1080px, 92vw);
+    height: auto;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 6px;
+    cursor: zoom-in;
+    transition: filter 0.2s ease;
+}
+
+/* Keep images inside links clickable as links, not zoomable */
+article .body a img:not(.inline) {
+    cursor: pointer;
+}
+
+@media (max-width: 720px) {
+    article .body img:not(.inline) {
+        max-width: 100%;
+        left: auto;
+        transform: none;
+    }
+}
+
+/* 3. Dark-mode polish: soften glare on bright chart/diagram PNGs */
+[data-theme="dark"] article .body img:not(.inline):not(.invertible-image):not(.dimmable-image):not(.no-dim) {
+    filter: brightness(0.9);
+}
+
+[data-theme="dark"] article .body img:not(.inline):not(.invertible-image):not(.dimmable-image):not(.no-dim):hover {
+    filter: brightness(0.97);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) article .body img:not(.inline):not(.invertible-image):not(.dimmable-image):not(.no-dim) {
+        filter: brightness(0.9);
+    }
+
+    :root:not([data-theme="light"]) article .body img:not(.inline):not(.invertible-image):not(.dimmable-image):not(.no-dim):hover {
+        filter: brightness(0.97);
+    }
+}
+
+/* 2. Click-to-zoom lightbox (native <dialog>) */
+dialog.image-lightbox {
+    margin: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: 95vw;
+    max-height: 95vh;
+    overflow: visible;
+    outline: none;
+}
+
+dialog.image-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(4px);
+    cursor: zoom-out;
+}
+
+dialog.image-lightbox figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    gap: 0.6rem;
+}
+
+dialog.image-lightbox img {
+    max-width: 95vw;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    cursor: zoom-out;
+}
+
+dialog.image-lightbox figcaption {
+    color: #e5e5e5;
+    font-family: var(--sans-serif-font);
+    font-size: 0.85rem;
+    text-align: center;
+    max-width: 80ch;
+}
