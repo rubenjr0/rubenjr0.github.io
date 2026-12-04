@@ -1,0 +1,140 @@
+/* Prevent breakout elements from ever triggering page-level horizontal scroll */
+html {
+    overflow-x: clip;
+}
+
+/* Subtle border for code blocks so light syntax themes sit cleanly on light pages */
+pre.giallo {
+    border: 1px solid var(--divider-color);
+}
+
+/* 1. Blog post images: base styling for all non-inline images */
+article .body img:not(.inline) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    cursor: zoom-in;
+    transition: filter 0.2s ease;
+}
+
+/* Break out standalone images beyond the narrow prose column on desktop */
+article .body > img:not(.inline),
+article .body > p > img:not(.inline),
+article .body > figure > img:not(.inline) {
+    width: auto;
+    max-width: min(1080px, 92vw);
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Image comparison tables (e.g. side-by-side results): break out as a unit, never overflow */
+article .body table:has(img) {
+    width: min(1080px, 92vw);
+    max-width: min(1080px, 92vw);
+    table-layout: fixed;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+article .body table:has(img) img:not(.inline) {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Data tables: stay within the column and scroll internally if too wide */
+article .body table:not(:has(img)) {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Keep images inside links clickable as links, not zoomable */
+article .body a img:not(.inline) {
+    cursor: pointer;
+}
+
+@media (max-width: 720px) {
+    article .body > img:not(.inline),
+    article .body > p > img:not(.inline),
+    article .body > figure > img:not(.inline) {
+        width: auto;
+        max-width: 100%;
+        left: auto;
+        transform: none;
+    }
+
+    article .body table:has(img) {
+        width: 100%;
+        max-width: 100%;
+        left: auto;
+        transform: none;
+    }
+}
+
+/* 3. Dark-mode polish: soften glare on bright chart/diagram PNGs */
+[data-theme="dark"] article .body img:not(.inline):not(.invertible-image):not(.dimmable-image):not(.no-dim) {
+    filter: brightness(0.9);
+}
+
+[data-theme="dark"] article .body img:not(.inline):not(.invertible-image):not(.dimmable-image):not(.no-dim):hover {
+    filter: brightness(0.97);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) article .body img:not(.inline):not(.invertible-image):not(.dimmable-image):not(.no-dim) {
+        filter: brightness(0.9);
+    }
+
+    :root:not([data-theme="light"]) article .body img:not(.inline):not(.invertible-image):not(.dimmable-image):not(.no-dim):hover {
+        filter: brightness(0.97);
+    }
+}
+
+/* 2. Click-to-zoom lightbox (native <dialog>) */
+dialog.image-lightbox {
+    margin: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: 95vw;
+    max-height: 95vh;
+    overflow: visible;
+    outline: none;
+}
+
+dialog.image-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(4px);
+    cursor: zoom-out;
+}
+
+dialog.image-lightbox figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    gap: 0.6rem;
+}
+
+dialog.image-lightbox img {
+    max-width: 95vw;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    cursor: zoom-out;
+}
+
+dialog.image-lightbox figcaption {
+    color: #e5e5e5;
+    font-family: var(--sans-serif-font);
+    font-size: 0.85rem;
+    text-align: center;
+    max-width: 80ch;
+}

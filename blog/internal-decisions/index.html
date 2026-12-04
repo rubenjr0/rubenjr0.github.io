@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+    <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy"
+content="default-src 'self';font-src 'self' data:;img-src 'self' https://* data:;media-src 'self';style-src 'self';frame-src player.vimeo.com https://www.youtube-nocookie.com;connect-src 'self';script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="base" content="https://rubenjr0.eu">
+
+    
+    <title>rubenjr0 • Internal Decisions</title>
+
+    
+    
+    
+        <link rel=icon href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50%" x="50%" dominant-baseline="central" text-anchor="middle" font-size="88">🍕</text></svg>'>
+    
+
+    
+    
+        
+            
+                <link rel="alternate" type="application/atom+xml" title="rubenjr0 - Atom Feed" href="https://rubenjr0.eu/atom.xml">
+            
+        
+    
+
+    
+    
+    
+        
+            <link rel="stylesheet" href="https://rubenjr0.eu/custom_subset.css?h=0b9535a28bc3d5bf2321">
+        
+    
+
+    
+        <link rel="stylesheet" href="https://rubenjr0.eu/giallo-light.css?h=396eaa20499714fdb600" />
+        <link rel="stylesheet" href="https://rubenjr0.eu/giallo-dark.css?h=2bebe9d58da0f5fcabe3" />
+        <link rel="stylesheet" href="https://rubenjr0.eu/main.css?h=bb64d60212f7ef93597f" />
+        <link rel="stylesheet" href="https://rubenjr0.eu/custom.css?h=06b1e65d2642faf7e81c" />
+        <link rel="stylesheet" href="https://rubenjr0.eu/skins/lowcontrast_orange.css?h=43aaccb17d8ec616ace4" />
+
+    <meta name="color-scheme" content="light dark" />
+        <meta name="description" content="Just ask" />
+        <meta property="og:description" content="Just ask" />
+
+    
+
+    <meta property="og:title" content="Internal Decisions" />
+    <meta property="og:type" content="article" />
+
+    
+<meta property="og:locale" content="en_GB" />
+
+    <meta property="og:url" content="https://rubenjr0.eu/blog/internal-decisions/" /><meta property="og:site_name" content="rubenjr0">
+        <noscript><link rel="stylesheet" href="https://rubenjr0.eu/no_js.css"/></noscript>
+        <script type="text/javascript" src="https://rubenjr0.eu/js/initializeTheme.min.js"></script>
+        <script defer src="https://rubenjr0.eu/js/themeSwitcher.min.js"></script><script defer src="https://rubenjr0.eu/search_index.en.js?h=ae0f309d3ee795e2f0a7"></script>
+        <script defer src="https://rubenjr0.eu/js/searchElasticlunr.min.js?h=28faa8abcfc2ce7469eb"></script>
+
+        
+    
+</head>
+
+
+<body dir="ltr">
+    <a href="#main-content" id="skip-link">Skip to content</a>
+    <header>
+    <nav class="navbar">
+        <div class="nav-title">
+            <a class="home-title" href="https://rubenjr0.eu/">rubenjr0</a>
+        </div>
+            <div class="nav-navs">
+                <ul>
+                        
+                            <li>
+                                <a class="nav-links no-hover-padding" href="https://rubenjr0.eu/blog/">Blog
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a class="nav-links no-hover-padding" href="https://rubenjr0.eu/projects/">Projects
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a class="nav-links no-hover-padding" href="https://rubenjr0.eu/publications/">Publications
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a class="nav-links no-hover-padding" href="https://rubenjr0.eu/resume.pdf">Resume
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a class="nav-links no-hover-padding" href="https://rubenjr0.eu/about/">About
+                                </a>
+                            </li>
+                        <li class="menu-icons-container">
+                        <ul class="menu-icons-group">
+                            <li class="js menu-icon">
+                                <div role="button" tabindex="0" id="search-button" class="search-icon interactive-icon" title="Click or press $SHORTCUT to open search" aria-label="Click or press $SHORTCUT to open search">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                                        <path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/>
+                                    </svg>
+                                </div>
+                            </li>
+
+                            
+                            
+
+                            <li class="theme-switcher-wrapper js"><div
+        title="Toggle dark/light mode"
+        class="theme-switcher"
+        tabindex="0"
+        role="button"
+        aria-label="Toggle dark mode"
+        aria-pressed="false">
+    </div><div
+        title="Reset mode to default"
+        class="theme-resetter arrow"
+        tabindex="0"
+        role="button"
+        aria-hidden="true"
+        aria-label="Reset mode to default">
+    </div>
+
+</li>
+</ul>
+                    </li>
+                </ul>
+            </div>
+        
+    </nav>
+</header>
+
+    <div class="content" id="main-content">
+
+        
+        
+
+
+
+
+
+<main>
+    <article class="h-entry">
+        <h1 class="p-name article-title">
+            Internal Decisions
+        </h1>
+        <a class="u-url u-uid" href="https://rubenjr0.eu/blog/internal-decisions/"></a>
+
+        <ul class="meta"><span class="hidden p-author h-card">
+<a rel="author" href="https://rubenjr0.eu" class="u-url " title=""></a>
+</span>
+<li><time class="dt-published" datetime="2026-12-03">3rd Dec 2026</time></li><li title="1857 words"><span class='separator' aria-hidden='true'>•</span>8 min read</li><li class="tag"><span class='separator' aria-hidden='true'>•</span>Tags:&nbsp;</li><li class="tag"><a class="p-category" href="https://rubenjr0.eu/tags/machine-learning/">machine learning</a>,&nbsp;</li><li class="tag"><a class="p-category" href="https://rubenjr0.eu/tags/llm/">llm</a>,&nbsp;</li><li class="tag"><a class="p-category" href="https://rubenjr0.eu/tags/finetuning/">finetuning</a></li>
+        </ul>
+            <p class="p-summary" hidden>Just ask</p><section class="e-content body"><h1 id="internal-decisions">Internal Decisions</h1>
+<p>Thinking LLMs can spend a long time “arguing with themselves” about things they kinda already know. If you watch a <code>&lt;think&gt;</code> block, the model often finds the answer early, then keeps going back and forth, burning tokens second-guessing itself before it lands on the same answer. In bad cases, this turns into a <a rel="external" href="https://askzyro.com/blog/what-is-an-ai-doom-loop">doom loop</a>: the model circles the same thoughts and never moves on (<a rel="external" href="https://arxiv.org/abs/2601.05693">Circular Reasoning, 2026</a>).</p>
+<p>I trained three small models (1.7B to 8B) to stop and ask themselves a quick question instead. They use 23% to 56% fewer tokens, with barely any degradation (accuracy stays within 2 points of the original).</p>
+<h2 id="llm-based-decision-models">LLM-based decision models</h2>
+<p>A decision model does not write text. You give it some input and a question with fixed answers. It reads the probability of each answer in one forward pass and gives them back. This is fast, usually well under a second.</p>
+<p><a rel="external" href="https://docs.typesafe.ai/concepts/system-one">System One</a> is a common format for these questions. It has three types:</p>
+<ul>
+<li><code>noul</code>: yes or no.</li>
+<li><code>choice</code>: pick one option from a list.</li>
+<li><code>score</code>: pick a level on an ordered scale (for example: low, medium, high).</li>
+</ul>
+<p>Why are people using heavy LLMs as decision models (like <a rel="external" href="https://huggingface.co/Cloudflare/clef">Clef</a>, built on <a rel="external" href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen3.8 27B</a>) when lighter classifiers (like <a rel="external" href="https://huggingface.co/google-bert/bert-base-uncased">BERT</a>) exist? Because of built-in knowledge. LLMs have a lot more information in them. That’s partly why they are so big.</p>
+<p>Still, loading a whole LLM into VRAM just to make decisions is a bit of a waste! Could we use them as <em>both</em> decision models and text-generation models?</p>
+<h2 id="two-in-one">Two-in-one</h2>
+<p>What if you could load one set of weights into VRAM and use it as both a normal LLM and a decision model? I thought about this some time ago, and shortly after, the IBM Granite team released <a rel="external" href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1">Granite-Switch</a>, proving that, yes, it can be done!</p>
+<p>Now take it one step further: what if the model could call <em>itself</em> as a decision model while it generates text?</p>
+<p>Take a normal LLM, add a few special tokens, and fine-tune it on examples of when to use them. Now, when it would normally go back and forth, it stops writing prose and asks itself a quick System One question. The client reads the answer in a single forward pass, puts it back into the text, and the model keeps going.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>In many situations, a quick decision is all the model needs.</p>
+<p>For example, if you ask: <em>“Our checkout page slows down every Monday morning. What’s the likely cause, and what should we try first?”</em></p>
+<p>Normally, a thinking model rambles:</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="plain"><span class="giallo-l"><span>&lt;think&gt;</span></span>
+<span class="giallo-l"><span>Let&#39;s see... slow only on Mondays. Could it be a bad database query? Or</span></span>
+<span class="giallo-l"><span>client-side JS? Wait, Mondays usually mean a traffic spike after the weekend.</span></span>
+<span class="giallo-l"><span>Let me double-check if a cron job could cause this too... probably traffic.</span></span>
+<span class="giallo-l"><span>Now, how should they fix it? We could rewrite the DB schema, scale up the</span></span>
+<span class="giallo-l"><span>servers, or add caching. Rewriting the schema is too heavy. Scaling servers</span></span>
+<span class="giallo-l"><span>works, or maybe caching is cheaper first... Let&#39;s weigh both...</span></span>
+<span class="giallo-l"><span>&lt;/think&gt;</span></span></code></pre>
+<p>All that back-and-forth can turn into two quick chained decisions:</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="plain"><span class="giallo-l"><span>&lt;think&gt;</span></span>
+<span class="giallo-l"><span>Checkout is slow only on Monday mornings.</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>[decide]</span></span>
+<span class="giallo-l"><span>[choice] Likely cause?</span></span>
+<span class="giallo-l"><span>A: Monday traffic spike</span></span>
+<span class="giallo-l"><span>B: Weekend cron job</span></span>
+<span class="giallo-l"><span>C: Slow DB query</span></span>
+<span class="giallo-l"><span>[answer] A</span></span>
+<span class="giallo-l"><span>[/decide]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>[decide]</span></span>
+<span class="giallo-l"><span>[choice] Best first fix for a traffic spike?</span></span>
+<span class="giallo-l"><span>A: Add caching</span></span>
+<span class="giallo-l"><span>B: Scale up servers</span></span>
+<span class="giallo-l"><span>C: Rewrite DB schema</span></span>
+<span class="giallo-l"><span>[answer] A</span></span>
+<span class="giallo-l"><span>[/decide]</span></span>
+<span class="giallo-l"><span>&lt;/think&gt;</span></span></code></pre>
+<p>At <code>[answer]</code>, the client reads the probabilities of <code>A</code>, <code>B</code>, <code>C</code> in one pass, picks the top one, puts it back into the stream, and closes the block with <code>[/decide]</code>.</p>
+<p>The model can fire a decision anywhere: mid-thinking to pick a path, during the reply, or at the end to lock in a final answer. It can use any of the three types: <code>[noul]</code>, <code>[choice]</code>, or <code>[score]</code>.</p>
+<p><img src="https://rubenjr0.eu/blog/internal-decisions/how_it_works.png" alt="How internal decisions work" /></p>
+<p><em>Diagram courtesy of Gemini 4 Neon. I suck at creating these.</em></p>
+<p>Here is a real example on MiniCPM5-2B, with an ARC-Challenge question it never saw in training: what must be the same for two atoms to both be copper?</p>
+<p><img src="https://rubenjr0.eu/blog/internal-decisions/minicpm5_trace_comparison.png" alt="Real trace comparison on MiniCPM5-2B" /></p>
+<p>From 1,136 tokens in 23.3s down to 96 tokens in 2.1s. Instead of “arguing with itself” about atoms and electrons, it just “consults itself” and picks the right answer right away!</p>
+<h2 id="pipeline">Pipeline</h2>
+<p>To train a base model to do this:</p>
+<ol>
+<li>Take a base model and add 6 tokens for the decision tags (reusing unused vocab slots when the model has them).</li>
+<li>Run it on training splits of standard benchmarks and save its thinking traces.</li>
+<li>Have a teacher (a smarter model, or the model itself) review the traces and mark which parts could be replaced by decisions. The repo includes a <code>rewrite-deliberation</code> skill with the exact rules for this.</li>
+<li>Fine-tune a LoRA on standalone decision data plus these new traces, then merge it into the base weights.</li>
+</ol>
+<p><strong>Important:</strong> the teacher does NOT correct mistakes. It only shows where the model could have used a decision to reach the same conclusion faster.</p>
+<p>Then, once you have your final model, you can:</p>
+<ul>
+<li>Serve the merged model on stock vLLM with a small client wrapper that keeps decision blocks valid and picks the top answer at <code>[answer]</code>.</li>
+<li>Run the eval splits against a control arm (same model, with decisions blocked) to make sure the speedup comes from decisions and not fine-tuning drift.</li>
+</ul>
+<p>The repo ships <code>just</code> recipes for every step. See <a href="https://rubenjr0.eu/blog/internal-decisions/#reproducibility">Reproducibility</a> for the exact commands.</p>
+<h2 id="results">Results</h2>
+<p>Across three model families (1.7B to 8B), internal decisions cut reply tokens by 23% to 56%. Accuracy stays within 1.7 points of the control arm. Most of the savings come from long, rambling traces:</p>
+<table><thead><tr><th>Model</th><th style="text-align: right">Held-out Qs</th><th style="text-align: right">Reply Tokens</th><th style="text-align: right">Wall Time</th><th>Accuracy (vs. Control)</th><th style="text-align: right">Broken Blocks</th></tr></thead><tbody>
+<tr><td><strong>LFM3-1.7B</strong></td><td style="text-align: right">300</td><td style="text-align: right">-47.5%</td><td style="text-align: right">-38.5%</td><td>Flat</td><td style="text-align: right">0 / 881</td></tr>
+<tr><td><strong>MiniCPM5-2B</strong></td><td style="text-align: right">2,791</td><td style="text-align: right">-23%</td><td style="text-align: right">-22%</td><td>-0.2pp (84.1% vs 84.3%)</td><td style="text-align: right">30 / 1,847 (1.6%)*</td></tr>
+<tr><td><strong>Granite 4.2 8B</strong> (8-bit)</td><td style="text-align: right">2,791</td><td style="text-align: right">-25%</td><td style="text-align: right">-7%</td><td>-1.7pp (78.8% vs 80.5%)</td><td style="text-align: right">0 / 2,546</td></tr>
+</tbody></table>
+<p><em>*On MiniCPM5-2B, 29 of the 30 broken blocks happened on GSM8K, where the model got too wordy inside option lines and hit the per-block token cap before <code>[answer]</code>. The client wrapper catches these and lets the model keep thinking normally.</em></p>
+<h3 id="lfm3-1-7b">LFM3-1.7B</h3>
+<p>I started with <a rel="external" href="https://huggingface.co/LiquidAI/LFM3-1.7B"><code>LiquidAI/LFM3-1.7B</code></a>. It is small, has a friendly license, and Liquid’s own <a rel="external" href="https://huggingface.co/LiquidAI/d1-2B"><code>d1-2B</code></a> decision model is built on this family, so it was a good base to test the idea.</p>
+<p>Across 300 held-out questions (ARC-Challenge, MMLU-Pro, GSM8K), internal decisions cut tokens by 39% to 56% and wall time by 34% to 43%, with flat accuracy and 0 broken blocks across 881 decisions.</p>
+<p><img src="https://rubenjr0.eu/blog/internal-decisions/lfm3_benchmark_summary.png" alt="LFM3-1.7B benchmark summary" /></p>
+<p>Here is an unseen rating prompt where it fires <code>[score]</code> instead of second-guessing every option:</p>
+<p><img src="https://rubenjr0.eu/blog/internal-decisions/lfm3_trace_comparison.png" alt="LFM3-1.7B real trace comparison" /></p>
+<h3 id="minicpm5-2b">MiniCPM5-2B</h3>
+<p>Next, I ran the same pipeline on <a rel="external" href="https://huggingface.co/openbmb/MiniCPM5-2B"><code>openbmb/MiniCPM5-2B</code></a>, another small reasoning model from a different family, to check if this generalizes beyond LFM3 on a larger eval set (2,791 held-out questions).</p>
+<p>Accuracy stays flat (84.1% vs 84.3% control), while tokens drop 23% and wall time drops 22%.</p>
+<p><img src="https://rubenjr0.eu/blog/internal-decisions/minicpm5_benchmark_summary.png" alt="MiniCPM5-2B benchmark summary" /></p>
+<p>It fires 941 decisions mid-trace and 876 at the end. Most of the token savings come from long traces (it cuts 1k+ token traces by 28% to 31% and leaves short answers intact):</p>
+<p><img src="https://rubenjr0.eu/blog/internal-decisions/minicpm5_length_savings.png" alt="MiniCPM5-2B token savings by trace length" /></p>
+<p>On a small set of 20 rating prompts it has never seen, it uses <code>[score]</code> on 11.</p>
+<h3 id="ibm-granite-4-2-8b">IBM Granite 4.2 8B</h3>
+<p>Finally, I wanted to see how this scales to a bigger model, and whether training in 8-bit (<code>--quant 8bit</code>) lets an 8B model fit on a 16 GB GPU. The full run on <a rel="external" href="https://huggingface.co/ibm-granite/granite-4.2-8b"><code>ibm-granite/granite-4.2-8b</code></a> took ages, but it worked.</p>
+<p>On the same 2,791 held-out questions, reply tokens drop 25% and wall time drops 7%, with 0 broken blocks across 2,546 decisions. Accuracy stays flat on ARC-Challenge (89.6% vs 90.1%) and MMLU-Pro (42.7% vs 42.3%), but drops on GSM8K (77.5% vs 80.7%; pooled 78.8% vs 80.5% control).</p>
+<p><img src="https://rubenjr0.eu/blog/internal-decisions/granite_benchmark_summary.png" alt="Granite 4.2 8B benchmark summary" /></p>
+<p>Same pattern on trace length: long traces (1k+ tokens) drop 33% to 39%.</p>
+<p><img src="https://rubenjr0.eu/blog/internal-decisions/granite_length_savings.png" alt="Granite 4.2 8B token savings by trace length" /></p>
+<p>It fires 1,470 decisions mid-trace and 1,076 at the end. On the same 20 rating prompts, it uses <code>[score]</code> on 18. Here is one of them (1,282 tokens in 49.2s down to 37 tokens in 1.8s):</p>
+<p><img src="https://rubenjr0.eu/blog/internal-decisions/granite_trace_comparison.png" alt="Granite 4.2 8B real trace comparison" /></p>
+<h3 id="bonus-a-better-standalone-decision-model">Bonus: a better standalone decision model</h3>
+<p>Training also makes the model much better <em>as a plain decision model</em> (no thinking: one question in, one answer out). On a 2,000-request sample of the <a rel="external" href="https://huggingface.co/spaces/multimodalart/jev-decision-index">Decision Index 0.3</a> (36 benchmarks), LFM3-1.7B gets a 2.5x higher unweighted decision skill than the zero-shot base (7.0 to 17.6) and runs 1.3x faster. I only ran this test on LFM3-1.7B.</p>
+<p><img src="https://rubenjr0.eu/blog/internal-decisions/lfm3_decision_index.png" alt="LFM3-1.7B Decision Index 0.3 results" /></p>
+<h3 id="caveats">Caveats</h3>
+<ul>
+<li>Most of the eval is multiple choice (ARC-Challenge, MMLU-Pro), which fits <code>[choice]</code> well. GSM8K (open-ended math) is the weak spot. Granite loses 3.2 points on it, and 29 of MiniCPM5-2B’s 30 broken blocks happen there.</li>
+<li>Almost every decision is a <code>[choice]</code> (2,534 of 2,546 on Granite). <code>[noul]</code> and <code>[score]</code> are rare outside the rating prompts.</li>
+</ul>
+<h2 id="reproducibility">Reproducibility</h2>
+<p>Everything runs through the repo’s <code>just</code> recipes on a single 16 GB GPU.</p>
+<p>If you run without <code>--teacher</code>, the pipeline pauses after it exports the base-model traces, so an agent can rewrite them with the <code>rewrite-deliberation</code> skill. Run the same command again to resume through training and eval.</p>
+<pre class="giallo z-l-code z-d-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-l-10 z-l-i z-d-3 z-d-i">#</span><span class="z-l-10 z-l-i z-d-3 z-d-i"> LFM3-1.7B</span></span>
+<span class="giallo-l"><span class="z-l-1 z-d-4">just</span><span class="z-l-8 z-d-10"> pipeline</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-base</span><span class="z-l-8 z-d-10"> LiquidAI/LFM3-1.7B</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-seed</span><span class="z-l-9 z-d-12"> 42</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-out</span><span class="z-l-8 z-d-10"> artifacts/pipeline_runs/lfm3</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-vllm</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-eval</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-10 z-l-i z-d-3 z-d-i">#</span><span class="z-l-10 z-l-i z-d-3 z-d-i"> MiniCPM5-2B</span></span>
+<span class="giallo-l"><span class="z-l-1 z-d-4">just</span><span class="z-l-8 z-d-10"> pipeline</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-base</span><span class="z-l-8 z-d-10"> openbmb/MiniCPM5-2B</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-seed</span><span class="z-l-9 z-d-12"> 42</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-out</span><span class="z-l-8 z-d-10"> artifacts/pipeline_runs/openbmb--MiniCPM5-2B</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-vllm</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-eval</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-l-10 z-l-i z-d-3 z-d-i">#</span><span class="z-l-10 z-l-i z-d-3 z-d-i"> IBM Granite 4.2 8B</span></span>
+<span class="giallo-l"><span class="z-l-1 z-d-4">just</span><span class="z-l-8 z-d-10"> pipeline</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-base</span><span class="z-l-8 z-d-10"> ibm-granite/granite-4.2-8b</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-seed</span><span class="z-l-9 z-d-12"> 42</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-quant</span><span class="z-l-8 z-d-10"> 8bit</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-paged-adamw8bit</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-out</span><span class="z-l-8 z-d-10"> artifacts/pipeline_runs/ibm-granite--granite-4.2-8b</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-vllm</span><span class="z-l-3 z-d-7"> -</span><span class="z-l-3 z-d-7">-eval</span></span></code></pre>
+<ul>
+<li>Seeds: all three models trained with seed <code>42</code>. The MiniCPM5-2B eval ran with seed <code>0</code>.</li>
+<li>Precision: LFM3-1.7B and MiniCPM5-2B trained in full precision. Granite 4.2 8B used <code>--quant 8bit</code> and <code>--paged-adamw8bit</code>.</li>
+<li>Trace annotation: Gemini 4 Neon rewrote the base-model training traces with the <code>rewrite-deliberation</code> skill (thinking set to <code>medium</code> for LFM3-1.7B and Granite 4.2 8B, and <code>xhigh</code> for MiniCPM5-2B).</li>
+</ul>
+<h2 id="what-s-next">What’s next</h2>
+<ul>
+<li>Feed the decision’s confidence back to the model along with the chosen answer (or gate early stops in the client when confidence is low). High confidence means “keep going”, and low confidence could tell the model to slow down and double-check.</li>
+<li>Add an optional correction mode during annotation. Today the teacher never fixes mistakes. Letting it correct wrong decisions would distill the teacher’s knowledge into the model and could make it smarter, but that starts to look like benchmaxxing, so I left it out for now.</li>
+</ul>
+<p>The code, recipes, and figures are all in the <a rel="external" href="https://git.rubenjr0.eu/rubenjr0/internal-decisions">repo</a>. If you try it on another model, I’d love to see your numbers.</p>
+<h2 id="links">Links</h2>
+<ul>
+<li>Code: <a rel="external" href="https://git.rubenjr0.eu/rubenjr0/internal-decisions">internal-decisions</a></li>
+<li>Models: <a rel="external" href="https://huggingface.co/LiquidAI/LFM3-1.7B">LFM3-1.7B</a>, <a rel="external" href="https://huggingface.co/openbmb/MiniCPM5-2B">MiniCPM5-2B</a>, <a rel="external" href="https://huggingface.co/ibm-granite/granite-4.2-8b">Granite 4.2 8B</a></li>
+<li>Decision models: <a rel="external" href="https://docs.typesafe.ai/concepts/system-one">System One</a>, <a rel="external" href="https://huggingface.co/Cloudflare/clef">Clef</a>, <a rel="external" href="https://huggingface.co/LiquidAI/d1-2B">Liquid d1-2B</a>, <a rel="external" href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1">Granite-Switch</a></li>
+<li>Benchmark: <a rel="external" href="https://huggingface.co/spaces/multimodalart/jev-decision-index">Decision Index</a></li>
+<li>Doom loops: <a rel="external" href="https://askzyro.com/blog/what-is-an-ai-doom-loop">What is an AI doom loop?</a>, <a rel="external" href="https://arxiv.org/abs/2601.05693">Circular Reasoning: Understanding Self-Reinforcing Loops in Large Reasoning Models</a></li>
+</ul>
+
+        </section>
+        
+        
+
+        
+            
+            
+            
+
+            
+        
+            
+            
+            
+
+            
+        
+            
+            
+            
+
+            
+        
+            
+            
+            
+
+            
+        
+        </article>
+</main>
+    <div id="button-container">
+        
+        
+            <div id="toc-floating-container">
+                <input type="checkbox" id="toc-toggle" class="toggle"/>
+                <label for="toc-toggle" id="toc-button" class="button" title="Toggle Table of Contents">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M414.82-193.094q-18.044 0-30.497-12.32-12.453-12.319-12.453-30.036t12.453-30.086q12.453-12.37 30.497-12.37h392.767q17.237 0 29.927 12.487 12.69 12.486 12.69 30.203 0 17.716-12.69 29.919t-29.927 12.203H414.82Zm0-244.833q-18.044 0-30.497-12.487Q371.87-462.9 371.87-480.45t12.453-29.92q12.453-12.369 30.497-12.369h392.767q17.237 0 29.927 12.511 12.69 12.512 12.69 29.845 0 17.716-12.69 30.086-12.69 12.37-29.927 12.37H414.82Zm0-245.167q-18.044 0-30.497-12.32t-12.453-30.037q0-17.716 12.453-30.086 12.453-12.369 30.497-12.369h392.767q17.237 0 29.927 12.486 12.69 12.487 12.69 30.203 0 17.717-12.69 29.92-12.69 12.203-29.927 12.203H414.82ZM189.379-156.681q-32.652 0-55.878-22.829t-23.226-55.731q0-32.549 23.15-55.647 23.151-23.097 55.95-23.097 32.799 0 55.313 23.484 22.515 23.484 22.515 56.246 0 32.212-22.861 54.893-22.861 22.681-54.963 22.681Zm0-245.167q-32.652 0-55.878-23.134-23.226-23.135-23.226-55.623 0-32.487 23.467-55.517t56.12-23.03q32.102 0 54.721 23.288 22.62 23.288 22.62 55.775 0 32.488-22.861 55.364-22.861 22.877-54.963 22.877Zm-.82-244.833q-32.224 0-55.254-23.288-23.03-23.289-23.03-55.623 0-32.333 23.271-55.364 23.272-23.03 55.495-23.03 32.224 0 55.193 23.288 22.969 23.289 22.969 55.622 0 32.334-23.21 55.364-23.21 23.031-55.434 23.031Z"/></svg>
+                </label>
+                <div class="toc-content">
+                    
+
+<div class="toc-container">
+    
+
+    <ul>
+        
+            
+            
+                <li><a href="https://rubenjr0.eu/blog/internal-decisions/#internal-decisions">Internal Decisions</a>
+                    
+                        <ul>
+                            
+                                
+                                    <li><a href="https://rubenjr0.eu/blog/internal-decisions/#llm-based-decision-models">LLM-based decision models</a>
+                                        
+                                    </li>
+                                
+                            
+                                
+                                    <li><a href="https://rubenjr0.eu/blog/internal-decisions/#two-in-one">Two-in-one</a>
+                                        
+                                    </li>
+                                
+                            
+                                
+                                    <li><a href="https://rubenjr0.eu/blog/internal-decisions/#how-it-works">How it works</a>
+                                        
+                                    </li>
+                                
+                            
+                                
+                                    <li><a href="https://rubenjr0.eu/blog/internal-decisions/#pipeline">Pipeline</a>
+                                        
+                                    </li>
+                                
+                            
+                                
+                                    <li><a href="https://rubenjr0.eu/blog/internal-decisions/#results">Results</a>
+                                        
+                                            <ul>
+                                                
+                                                    
+                                                        <li><a href="https://rubenjr0.eu/blog/internal-decisions/#lfm3-1-7b">LFM3-1.7B</a>
+                                                            
+                                                        </li>
+                                                    
+                                                
+                                                    
+                                                        <li><a href="https://rubenjr0.eu/blog/internal-decisions/#minicpm5-2b">MiniCPM5-2B</a>
+                                                            
+                                                        </li>
+                                                    
+                                                
+                                                    
+                                                        <li><a href="https://rubenjr0.eu/blog/internal-decisions/#ibm-granite-4-2-8b">IBM Granite 4.2 8B</a>
+                                                            
+                                                        </li>
+                                                    
+                                                
+                                                    
+                                                        <li><a href="https://rubenjr0.eu/blog/internal-decisions/#bonus-a-better-standalone-decision-model">Bonus: a better standalone decision model</a>
+                                                            
+                                                        </li>
+                                                    
+                                                
+                                                    
+                                                        <li><a href="https://rubenjr0.eu/blog/internal-decisions/#caveats">Caveats</a>
+                                                            
+                                                        </li>
+                                                    
+                                                
+                                            </ul>
+                                        
+                                    </li>
+                                
+                            
+                                
+                                    <li><a href="https://rubenjr0.eu/blog/internal-decisions/#reproducibility">Reproducibility</a>
+                                        
+                                    </li>
+                                
+                            
+                                
+                                    <li><a href="https://rubenjr0.eu/blog/internal-decisions/#what-s-next">What’s next</a>
+                                        
+                                    </li>
+                                
+                            
+                                
+                                    <li><a href="https://rubenjr0.eu/blog/internal-decisions/#links">Links</a>
+                                        
+                                    </li>
+                                
+                            
+                        </ul>
+                    
+                </li>
+            
+        
+    </ul>
+</div>
+
+
+                </div>
+            </div>
+        
+
+        
+        
+
+        
+        <a href="#" id="top-button" class="no-hover-padding" title="Go to the top of the page">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z"/></svg>
+        </a>
+    </div>
+
+
+<span id="copy-success" class="hidden">
+        Copied!
+    </span>
+    <span id="copy-init" class="hidden">
+        Copy code to clipboard
+    </span>
+    <script defer src="https://rubenjr0.eu/js/copyCodeToClipboard.min.js"></script>
+    </div>
+    <footer>
+    <section>
+        <nav class="socials nav-navs"><ul><li>
+                        <a class="nav-links no-hover-padding social" rel=""  href="https://rubenjr0.eu/atom.xml">
+                        <img loading="lazy" decoding="async" alt="feed" title="feed" src="https://rubenjr0.eu/social_icons/rss.svg">
+                        </a>
+                    </li><li class="js"><a class="nav-links no-hover-padding social" href="#" data-encoded-email="cnViZW5qcjBAcHJvdG9uLm1l"><img loading="lazy" decoding="async" alt="email" title="email" src="https://rubenjr0.eu/social_icons/email.svg">
+                            </a>
+                        </li>
+                        
+                            <li>
+                                <a class="nav-links no-hover-padding social" rel=" me"  href="https://www.linkedin.com/in/rubenjr0">
+                                    <img loading="lazy" decoding="async" alt="linkedin" title="linkedin" src="https://rubenjr0.eu/social_icons/linkedin.svg">
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a class="nav-links no-hover-padding social" rel=" me"  href="https://github.com/rubenjr0">
+                                    <img loading="lazy" decoding="async" alt="github" title="github" src="https://rubenjr0.eu/social_icons/github.svg">
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a class="nav-links no-hover-padding social" rel=" me"  href="https://codeberg.org/rubenjr0/">
+                                    <img loading="lazy" decoding="async" alt="codeberg" title="codeberg" src="https://rubenjr0.eu/social_icons/codeberg.svg">
+                                </a>
+                            </li>
+                        
+                            <li>
+                                <a class="nav-links no-hover-padding social" rel=" me"  href="https://matrix.to/#/@rubenjr:matrix.org">
+                                    <img loading="lazy" decoding="async" alt="matrix" title="matrix" src="https://rubenjr0.eu/social_icons/matrix.svg">
+                                </a>
+                            </li>
+                        
+                    
+                </ul>
+            
+        </nav>
+
+        
+        <nav class="nav-navs">
+        </nav>
+
+        <div class="credits">
+            
+    
+    
+    
+    
+        
+    
+        
+    
+
+    
+
+    
+    
+    
+
+    
+    
+    <p><small>© 2026 Ruben J.R. • Unless otherwise noted, the content in this website is available under the <a rel="external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> license.</small></p>
+
+            <small>
+                
+                Powered by
+                <a rel=""  href="https://www.getzola.org">Zola</a>
+                &
+                <a rel=""  href="https://github.com/welpo/tabi">tabi</a>
+
+                </small>
+        </div>
+    </section>
+
+    <script src="https://rubenjr0.eu/js/decodeMail.min.js" async></script><div id="searchModal" class="search-modal js" role="dialog" aria-labelledby="modalTitle">
+    <h1 id="modalTitle" class="visually-hidden">Search</h1>
+    <div id="modal-content">
+        <div id="searchBar">
+            <div class="search-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                    <path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/>
+                </svg>
+            </div>
+            <input id="searchInput" role="combobox" autocomplete="off" spellcheck="false" aria-expanded="false" aria-controls="results-container" placeholder="Search…"/>
+            <div id="clear-search" class="close-icon interactive-icon" tabindex="0" role="button" title="Clear search">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+                <path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/>
+                </svg>
+            </div>
+        </div>
+        <div id="results-container">
+            <div id="results-info"><span id="zero_results"> No results</span>
+                <span id="one_results"> $NUMBER result</span>
+                <span id="many_results"> $NUMBER results</span><span id="two_results"> $NUMBER results</span>
+                <span id="few_results"> $NUMBER results</span>
+            </div>
+            <div id="results" role="listbox"></div>
+        </div>
+    </div>
+</div>
+</footer>
+
+
+    
+    <script defer src="https://rubenjr0.eu/js/gialloTheme.js?h=a8d98ed19d3c0566d656"></script>
+<script defer src="https://rubenjr0.eu/js/lightbox.js?h=75d97602f3cd4b5bd14f"></script>
+
+</body>
+
+</html>
