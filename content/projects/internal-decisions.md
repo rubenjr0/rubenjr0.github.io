@@ -1,6 +1,7 @@
 +++
 title = "Internal Decisions"
 description = "Fine-tuning thinking LLMs (1.7B–8B) to query themselves as single-pass decision models mid-trace, cutting reply tokens by 23–56%."
+date = "2026-12-03"
 weight = 0
 [taxonomies]
 tags = ["machine learning", "llm", "finetuning"]
