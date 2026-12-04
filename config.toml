@@ -10,17 +10,44 @@ compile_sass = true
 build_search_index = true
 generate_feeds = true
 
-taxonomies = [
-    { name = "tags", paginate_by = 5, feed = true },
-]
+taxonomies = [{ name = "tags", paginate_by = 5, feed = true }]
+
+[markdown]
+smart_punctuation = true
+bottom_footnotes = true
+github_alerts = true
 
 [markdown.highlighting]
-theme = "catppuccin-mocha"
 style = "class"
+light_theme = "ayu-light"
+dark_theme = "ayu-mirage"
+# Available light themes (Giallo / TextMate):
+#   ayu-light, catppuccin-latte, everforest-light, github-light, github-light-default,
+#   github-light-high-contrast, gruvbox-light-hard, gruvbox-light-medium, gruvbox-light-soft,
+#   horizon-bright, kanagawa-lotus, light-plus, material-theme-lighter, min-light, one-light,
+#   rose-pine-dawn, slack-ochin, snazzy-light, solarized-light, vitesse-light
+# Available dark themes (Giallo / TextMate):
+#   andromeeda, aurora-x, ayu-dark, ayu-mirage, catppuccin-frappe, catppuccin-macchiato,
+#   catppuccin-mocha, dark-plus, dracula, dracula-soft, everforest-dark, github-dark,
+#   github-dark-default, github-dark-dimmed, github-dark-high-contrast, gruvbox-dark-hard,
+#   gruvbox-dark-medium, gruvbox-dark-soft, horizon, houston, kanagawa-dragon, kanagawa-wave,
+#   laserwave, material-theme, material-theme-darker, material-theme-ocean,
+#   material-theme-palenight, min-dark, monokai, night-owl, nord, one-dark-pro, plastic,
+#   poimandres, red, rose-pine, rose-pine-moon, slack-dark, solarized-dark, synthwave-84,
+#   tokyo-night, vesper, vitesse-black, vitesse-dark
+# Preview all themes at: https://textmate-grammars-themes.netlify.app/
 
 [extra]
 theme_switcher = true
-skin = "flexi"
+# Built-in tabi skins:
+#   blue, evangelion, indigo_ingot, lavender, lowcontrast_orange, lowcontrast_peach,
+#   lowcontrast_pink, mint, monochrome, red, sakura, teal
+# Custom skins (in sass/skins/):
+#   flexi (Flexoki warm paper/ink, refined), helium (Solarized-inspired),
+#   rose_pine (Rosé Pine Dawn / Main), everforest (Everforest Light / Dark),
+#   kanagawa (Kanagawa Paper / Wave)
+skin = "lowcontrast_orange"
+stylesheets = ["custom.css"]
 favicon_emoji = "🍕"
 quick_navigation_buttons = true
 email = "rubenjr0@proton.me"
@@ -28,10 +55,10 @@ encode_plaintext_email = true
 copyright = "© $CURRENT_YEAR Ruben J.R. $SEPARATOR Unless otherwise noted, the content in this website is available under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license."
 
 menu = [
-    { name = "Projects", url = "projects", trailing_slash = true },
-    { name = "Resume", url = "/resume.pdf", trailing_slash = false },
-    { name = "Publications", url = "publications", trailing_slash = true },
     { name = "Blog", url = "blog", trailing_slash = true },
+    { name = "Projects", url = "projects", trailing_slash = true },
+    { name = "Publications", url = "publications", trailing_slash = true },
+    { name = "Resume", url = "/resume.pdf", trailing_slash = false },
     { name = "About", url = "about", trailing_slash = true },
 ]
 
