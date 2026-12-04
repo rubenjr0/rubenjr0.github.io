@@ -1,0 +1,45 @@
+// Rosé Pine Dawn (light) & Rosé Pine Main (dark).
+// Pairs well with light_theme = "rose-pine-dawn", dark_theme = "rose-pine".
+@mixin theme-variables($theme) {
+    @if $theme == "light" {
+        --primary-color: #286983;
+        --text-color: #575279;
+        --text-color-high-contrast: #393552;
+        --meta-color: #797593;
+        --divider-color: #dfdad9;
+        --background-color: #faf4ed;
+        --bg-0: #f2e9e1;
+        --bg-1: #e4dfde;
+        --bg-2: #fffaf3;
+        --bg-3: #cecacd;
+        --codeblock-bg: #f2e9e1;
+        --codeblock-highlight: #dfdad9;
+    } @else if $theme == "dark" {
+        --primary-color: #9ccfd8;
+        --text-color: #e0def4;
+        --text-color-high-contrast: #f4f2ff;
+        --meta-color: #908caa;
+        --divider-color: #26233a;
+        --background-color: #191724;
+        --bg-0: #1f1d2e;
+        --bg-1: #26233a;
+        --bg-2: #1f1d2e;
+        --bg-3: #403d52;
+        --codeblock-bg: #1f1d2e;
+        --codeblock-highlight: #26233a;
+    }
+}
+
+:root {
+    @include theme-variables("light");
+}
+
+[data-theme="dark"] {
+    @include theme-variables("dark");
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        @include theme-variables("dark");
+    }
+}

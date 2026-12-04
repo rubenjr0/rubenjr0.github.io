@@ -1,0 +1,45 @@
+// Everforest Light (medium) & Everforest Dark (medium).
+// Pairs well with light_theme = "everforest-light", dark_theme = "everforest-dark".
+@mixin theme-variables($theme) {
+    @if $theme == "light" {
+        --primary-color: #3a94c5;
+        --text-color: #5c6a72;
+        --text-color-high-contrast: #3c474d;
+        --meta-color: #829181;
+        --divider-color: #e0dcc7;
+        --background-color: #fdf6e3;
+        --bg-0: #f4f0d9;
+        --bg-1: #efebd4;
+        --bg-2: #f4f0d9;
+        --bg-3: #e6e2cc;
+        --codeblock-bg: #f4f0d9;
+        --codeblock-highlight: #e6e2cc;
+    } @else if $theme == "dark" {
+        --primary-color: #a7c080;
+        --text-color: #d3c6aa;
+        --text-color-high-contrast: #e9e0cc;
+        --meta-color: #859289;
+        --divider-color: #3d484d;
+        --background-color: #2d353b;
+        --bg-0: #343f44;
+        --bg-1: #3d484d;
+        --bg-2: #232a2e;
+        --bg-3: #475258;
+        --codeblock-bg: #232a2e;
+        --codeblock-highlight: #343f44;
+    }
+}
+
+:root {
+    @include theme-variables("light");
+}
+
+[data-theme="dark"] {
+    @include theme-variables("dark");
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        @include theme-variables("dark");
+    }
+}

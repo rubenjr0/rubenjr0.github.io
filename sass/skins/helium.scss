@@ -8,6 +8,8 @@
         --background-color: #f1e9d2;
         --bg-1: #ded5bf;
         --bg-2: #fef6df;
+        --codeblock-bg: #e7dec6;
+        --codeblock-highlight: #ded5bf;
     } @else if $theme == "dark" {
         // Dark theme colours.
         --primary-color: #4d9cff; // Contrast ratio: 11.06:1
@@ -16,6 +18,8 @@
         --background-color: #002d38;
         --bg-1: #214a56;
         --bg-2: #0d3844;
+        --codeblock-bg: #00212b;
+        --codeblock-highlight: #0d3844;
     }
 }
 

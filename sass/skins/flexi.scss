@@ -1,21 +1,33 @@
-// This defines theme-specific variables.
+// Flexoki-inspired warm paper & charcoal skin.
 @mixin theme-variables($theme) {
     @if $theme == "light" {
-        // Light theme colours.
-        --primary-color: #212688; // Contrast ratio: 4.73:1
-        --text-color: #100f0f;
-        --text-color-high-contrast: #100f0f;
+        // Light theme colours (Flexoki Paper).
+        --primary-color: #24837B;
+        --text-color: #100F0F;
+        --text-color-high-contrast: #100F0F;
+        --meta-color: #6F6E69;
+        --divider-color: #E6E4D9;
         --background-color: #FFFCF0;
+        --bg-0: #F2F0E5;
         --bg-1: #E6E4D9;
         --bg-2: #F2F0E5;
+        --bg-3: #CECDC3;
+        --codeblock-bg: #F2F0E5;
+        --codeblock-highlight: #E6E4D9;
     } @else if $theme == "dark" {
-        // Dark theme colours.
-        --primary-color: #6b82ec;
+        // Dark theme colours (Flexoki Black/950).
+        --primary-color: #3AA99F;
         --text-color: #CECDC3;
-        --text-color-high-contrast: #CECDC3;
+        --text-color-high-contrast: #FFFCF0;
+        --meta-color: #878580;
+        --divider-color: #343331;
         --background-color: #1C1B1A;
-        --bg-1: #403E3C;
-        --bg-2: #282726;
+        --bg-0: #282726;
+        --bg-1: #343331;
+        --bg-2: #100F0F;
+        --bg-3: #403E3C;
+        --codeblock-bg: #100F0F;
+        --codeblock-highlight: #282726;
     }
 }
 
