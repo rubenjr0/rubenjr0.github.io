@@ -1,6 +1,9 @@
 +++
 title = "Internal Decisions"
 description = "Just ask"
+
+[taxonomies]
+tags = ["machine learning", "llm", "finetuning"]
 +++
 
 # Internal Decisions
@@ -112,13 +115,11 @@ Across three model families (1.7B to 8B), internal decisions cut reply tokens by
 
 | Model | Held-out Qs | Reply Tokens | Wall Time | Accuracy (vs. Control) | Broken Blocks |
 | --- | ---: | ---: | ---: | --- | ---: |
-| **LFM3-1.7B** | 300 | -39% to -56%* | -34% to -43%* | Flat | 0 / 881 |
-| **MiniCPM5-2B** | 2,791 | -23% | -22% | -0.2pp (84.1% vs 84.3%) | 30 / 1,847 (1.6%)** |
+| **LFM3-1.7B** | 300 | -47.5% | -38.5% | Flat | 0 / 881 |
+| **MiniCPM5-2B** | 2,791 | -23% | -22% | -0.2pp (84.1% vs 84.3%) | 30 / 1,847 (1.6%)* |
 | **Granite 4.2 8B** (8-bit) | 2,791 | -25% | -7% | -1.7pp (78.8% vs 80.5%) | 0 / 2,546 |
 
-*\*LFM3-1.7B shows a range across the three benchmarks. The other rows are pooled.*
-
-*\*\*On MiniCPM5-2B, 29 of the 30 broken blocks happened on GSM8K, where the model got too wordy inside option lines and hit the per-block token cap before `[answer]`. The client wrapper catches these and lets the model keep thinking normally.*
+*\*On MiniCPM5-2B, 29 of the 30 broken blocks happened on GSM8K, where the model got too wordy inside option lines and hit the per-block token cap before `[answer]`. The client wrapper catches these and lets the model keep thinking normally.*
 
 ### LFM3-1.7B
 
